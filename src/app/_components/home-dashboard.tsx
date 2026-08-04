@@ -23,7 +23,7 @@ export function HomeDashboard() {
               <label htmlFor="app-drawer" className="btn btn-ghost btn-square lg:hidden" aria-label="Open navigation">☰</label>
               <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-base-content/50">Workspace</p><h1 className="font-semibold">My resumes</h1></div>
             </div>
-            <div className="navbar-end gap-2"><button className="btn btn-ghost btn-circle" aria-label="Notifications">◌</button><div className="avatar placeholder"><div className="w-10 rounded-full bg-primary text-primary-content"><span>JD</span></div></div></div>
+            <div className="navbar-end gap-2"><button className="btn btn-ghost btn-circle" aria-label="Notifications">◌</button><Link href="/profile" className="avatar placeholder" aria-label="Open profile"><div className="w-10 rounded-full bg-primary text-primary-content"><span>JD</span></div></Link></div>
           </header>
 
           <main className="mx-auto max-w-7xl space-y-8 p-4 sm:p-6 lg:p-10">
