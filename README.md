@@ -24,7 +24,11 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 `/profile` is a visual-first resume editor. Profile fields and section ordering are stored in the browser, while LaTeX source is available only through the optional advanced mode.
 
-PDF compilation is delegated to a remote service so the app remains compatible with Vercel serverless deployments. Set `LATEX_COMPILE_URL` to a service that accepts `{ "source": "..." }` and returns either an `application/pdf` response or `{ "pdf": "<base64>" }`. Without it, the visual editor and source editor still work, but PDF compilation reports that the compiler is not configured.
+PDF compilation is delegated to a remote service so the app remains compatible with Vercel serverless deployments. Set `LATEX_COMPILE_URL` and, when required, `LATEX_COMPILE_TOKEN`. The adapter accepts either an `application/pdf` response or JSON shaped like `{ "pdf": "<base64>" }` / `{ "pdf_url": "https://..." }`. TypeTeX's documented compile endpoint can be used by setting `LATEX_COMPILE_URL=https://api.typetex.dev/v1/compile` and its Bearer token in `LATEX_COMPILE_TOKEN`. Without it, the visual editor and source editor still work, but PDF compilation reports that the compiler is not configured.
+
+GitHub repository import uses a GitHub OAuth App. Set `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, and the matching `GITHUB_REDIRECT_URI` in the deployment. Users connect with the `Continue with GitHub` button; the access token stays in an HTTP-only cookie, and selected repositories can be inserted into Projects or Experience.
+
+After selecting repositories, `Digest with AI` downloads bounded source excerpts server-side, sends them to the MiniMax model through the W&B inference endpoint described in `models.md`, and saves STAR-style context plus resume-ready entries in the profile's local draft. Set `WANDB_API_KEY` to enable it.
 
 ## Learn More
 
